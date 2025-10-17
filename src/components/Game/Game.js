@@ -8,15 +8,19 @@ import {
   NUM_OF_GUESSES_ALLOWED,
   NUM_OF_CHARACTERS_ALLOWED,
 } from '../../constants';
+import { STATUS, checkGuess } from '../../game-helpers';
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
 // To make debugging easier, we'll log the solution in the console.
 console.info({ answer });
 
+const GAME_RESULT_SUCCESS = 'success';
+const GAME_RESULT_FAIL = 'fail';
+
 function Game() {
-  const [guess, setGuess] = React.useState('');
   const [allGuesses, setAllGuesses] = React.useState([]);
+  const [guess, setGuess] = React.useState('');
   const [guessError, setGuessError] = React.useState('');
 
   const handleSetGuess = (newGuess) => {
@@ -49,11 +53,52 @@ function Game() {
     setGuess('');
   };
 
+  /**
+   * returns game result:
+   * - GAME_RESULT_SUCCESS if last guess was correct
+   * - GAME_RESULT_FAIL if last guess was incorrect and user is out of guesses
+   * - undefined if last guess was incorrect and user still has guesses
+   */
+  const gameResult = React.useMemo(() => {
+    const numGuesses = allGuesses.length;
+    if (numGuesses === 0) return undefined;
+
+    const lastGuess = allGuesses[numGuesses - 1];
+    const checkResults = checkGuess(lastGuess, answer);
+    console.log('checkResults', checkResults);
+    const isCorrect = checkResults.every(
+      (result) => result.status === STATUS.correct
+    );
+    console.log('last word is', lastGuess, isCorrect);
+    if (isCorrect) {
+      return GAME_RESULT_SUCCESS;
+    } else if (!isCorrect && numGuesses === NUM_OF_GUESSES_ALLOWED) {
+      return GAME_RESULT_FAIL;
+    } else {
+      return undefined;
+    }
+  }, [allGuesses]);
+
   return (
     <>
       <GuessResults answer={answer} guesses={allGuesses} />
+      {gameResult === GAME_RESULT_SUCCESS && (
+        <div className='happy banner'>
+          <p>
+            <strong>Congratulations!</strong> Got it in{' '}
+            <strong>{allGuesses.length} guesses</strong>.
+          </p>
+        </div>
+      )}
+      {gameResult === GAME_RESULT_FAIL && (
+        <div className='sad banner'>
+          <p>
+            Sorry, the correct answer is <strong>LEARN</strong>.
+          </p>
+        </div>
+      )}
       <GuessInput
-        disabled={allGuesses.length === NUM_OF_GUESSES_ALLOWED}
+        disabled={gameResult !== undefined}
         guess={guess}
         error={guessError}
         setGuess={handleSetGuess}

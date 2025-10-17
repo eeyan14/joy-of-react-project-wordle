@@ -10,13 +10,25 @@ const EMPTY_ROW = range(0, NUM_OF_CHARACTERS_ALLOWED, 1, { letter: '' });
 
 function GuessResults({ answer, guesses }) {
   /**
-   * create an array of NUM_OF_GUESSES_ALLOWED length that combines
-   * user's existing guesses and fills in the rest with blanks.
-   *
+   * for allGuesses, create an array of NUM_OF_GUESSES_ALLOWED length that
+   * combines user's existing guesses and fills in the rest with blanks.
    * each item in the array is an array of characters, e.g.
    * [
-   *   ['H', 'E', 'L', 'L', 'O'],
-   *   ['W', 'O', 'R', 'L', 'D'],
+   *   [
+   *     { letter: 'H', status: 'incorrect' },
+   *     { letter: 'E', status: 'misplaced' },
+   *     { letter: 'L', status: 'incorrect' },
+   *     { letter: 'L', status: 'correct' },
+   *     { letter: 'O', status: 'incorrect' },
+   *   ],
+   *   [
+   *     { letter: '' },
+   *     { letter: '' },
+   *     { letter: '' },
+   *     { letter: '' },
+   *     { letter: '' },
+   *   ],
+   *   ... for NUM_OF_GUESSES_ALLOWED items
    * ]
    */
   const allGuesses = React.useMemo(() => {
