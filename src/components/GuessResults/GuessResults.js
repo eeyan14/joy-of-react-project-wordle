@@ -1,11 +1,42 @@
 import React from "react";
+import {
+  NUM_OF_GUESSES_ALLOWED,
+  NUM_OF_CHARACTERS_ALLOWED,
+} from "../../constants";
+import { range } from "../../utils";
+
+const EMPTY_ROW = range(0, NUM_OF_CHARACTERS_ALLOWED, 1, "");
 
 function GuessResults({ guesses }) {
+  /**
+   * create an array of NUM_OF_GUESSES_ALLOWED length that combines
+   * user's existing guesses and fills in the rest with blanks.
+   *
+   * each item in the array is an array of characters, e.g.
+   * [
+   *   ['H', 'E', 'L', 'L', 'O'],
+   *   ['W', 'O', 'R', 'L', 'D'],
+   * ]
+   */
+  const allGuesses = React.useMemo(() => {
+    const guessArr = [];
+    guesses.forEach((guess) => guessArr.push(guess.split("")));
+    const remainingGuesses = NUM_OF_GUESSES_ALLOWED - guessArr.length;
+    for (let i = 0; i < remainingGuesses; i++) {
+      guessArr.push(EMPTY_ROW);
+    }
+    return guessArr;
+  }, [guesses]);
+
   return (
     <div className="guess-results">
-      {guesses.map((guess, index) => (
-        <p key={index} className="guess">
-          {guess}
+      {allGuesses.map((guess, wordIdx) => (
+        <p key={wordIdx} className="guess">
+          {guess.map((letter, letterIdx) => (
+            <span key={letterIdx} className="cell">
+              {letter}
+            </span>
+          ))}
         </p>
       ))}
     </div>

@@ -4,6 +4,10 @@ import { sample } from "../../utils";
 import { WORDS } from "../../data";
 import GuessInput from "../GuessInput";
 import GuessResults from "../GuessResults";
+import {
+  NUM_OF_GUESSES_ALLOWED,
+  NUM_OF_CHARACTERS_ALLOWED,
+} from "../../constants";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -23,8 +27,8 @@ function Game() {
     e.preventDefault();
 
     // validate guess length
-    if (guess.length !== 5) {
-      setGuessError("Guess must be 5 letters long.");
+    if (guess.length !== NUM_OF_CHARACTERS_ALLOWED) {
+      setGuessError(`Guess must be ${NUM_OF_CHARACTERS_ALLOWED} letters long.`);
       return;
     }
 
@@ -49,6 +53,7 @@ function Game() {
     <>
       <GuessResults guesses={allGuesses} />
       <GuessInput
+        disabled={allGuesses.length === NUM_OF_GUESSES_ALLOWED}
         guess={guess}
         error={guessError}
         setGuess={handleSetGuess}

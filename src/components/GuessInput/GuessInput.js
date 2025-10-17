@@ -1,6 +1,6 @@
 import React from "react";
 
-function GuessInput({ guess, error, setGuess, onSubmit }) {
+function GuessInput({ disabled, guess, error, setGuess, onSubmit }) {
   return (
     <form className="guess-input-wrapper" onSubmit={onSubmit}>
       <label htmlFor="guess-input">Enter guess:</label>
@@ -9,6 +9,7 @@ function GuessInput({ guess, error, setGuess, onSubmit }) {
         type="text"
         value={guess}
         onChange={(e) => setGuess(e.target.value)}
+        disabled={disabled}
       />
       {error && <p className="guess-error">{error}</p>}
     </form>
