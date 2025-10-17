@@ -1,13 +1,13 @@
-import React from "react";
+import React from 'react';
 
-import { sample } from "../../utils";
-import { WORDS } from "../../data";
-import GuessInput from "../GuessInput";
-import GuessResults from "../GuessResults";
+import { sample } from '../../utils';
+import { WORDS } from '../../data';
+import GuessInput from '../GuessInput';
+import GuessResults from '../GuessResults';
 import {
   NUM_OF_GUESSES_ALLOWED,
   NUM_OF_CHARACTERS_ALLOWED,
-} from "../../constants";
+} from '../../constants';
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -15,9 +15,9 @@ const answer = sample(WORDS);
 console.info({ answer });
 
 function Game() {
-  const [guess, setGuess] = React.useState("");
+  const [guess, setGuess] = React.useState('');
   const [allGuesses, setAllGuesses] = React.useState([]);
-  const [guessError, setGuessError] = React.useState("");
+  const [guessError, setGuessError] = React.useState('');
 
   const handleSetGuess = (newGuess) => {
     setGuess(newGuess.toUpperCase());
@@ -34,24 +34,24 @@ function Game() {
 
     // validate that guess is only letters A-Z
     if (!/^[A-Z]+$/.test(guess)) {
-      setGuessError("Guess must only contain letters A-Z.");
+      setGuessError('Guess must only contain letters A-Z.');
       return;
     }
 
     // validate that word was not previously guessed
     if (allGuesses.includes(guess)) {
-      setGuessError("You already guessed that word.");
+      setGuessError('You already guessed that word.');
       return;
     }
 
-    setGuessError("");
+    setGuessError('');
     setAllGuesses([...allGuesses, guess]);
-    setGuess("");
+    setGuess('');
   };
 
   return (
     <>
-      <GuessResults guesses={allGuesses} />
+      <GuessResults answer={answer} guesses={allGuesses} />
       <GuessInput
         disabled={allGuesses.length === NUM_OF_GUESSES_ALLOWED}
         guess={guess}

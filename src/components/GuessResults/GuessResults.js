@@ -1,13 +1,14 @@
-import React from "react";
+import React from 'react';
 import {
   NUM_OF_GUESSES_ALLOWED,
   NUM_OF_CHARACTERS_ALLOWED,
-} from "../../constants";
-import { range } from "../../utils";
+} from '../../constants';
+import { range } from '../../utils';
+import { checkGuess } from '../../game-helpers';
 
-const EMPTY_ROW = range(0, NUM_OF_CHARACTERS_ALLOWED, 1, "");
+const EMPTY_ROW = range(0, NUM_OF_CHARACTERS_ALLOWED, 1, { letter: '' });
 
-function GuessResults({ guesses }) {
+function GuessResults({ answer, guesses }) {
   /**
    * create an array of NUM_OF_GUESSES_ALLOWED length that combines
    * user's existing guesses and fills in the rest with blanks.
@@ -20,21 +21,24 @@ function GuessResults({ guesses }) {
    */
   const allGuesses = React.useMemo(() => {
     const guessArr = [];
-    guesses.forEach((guess) => guessArr.push(guess.split("")));
+    guesses.forEach((guess) => guessArr.push(checkGuess(guess, answer)));
     const remainingGuesses = NUM_OF_GUESSES_ALLOWED - guessArr.length;
     for (let i = 0; i < remainingGuesses; i++) {
       guessArr.push(EMPTY_ROW);
     }
     return guessArr;
-  }, [guesses]);
+  }, [guesses, answer]);
 
   return (
-    <div className="guess-results">
+    <div className='guess-results'>
       {allGuesses.map((guess, wordIdx) => (
-        <p key={wordIdx} className="guess">
-          {guess.map((letter, letterIdx) => (
-            <span key={letterIdx} className="cell">
-              {letter}
+        <p key={wordIdx} className='guess'>
+          {guess.map((letterDetails, letterIdx) => (
+            <span
+              key={letterIdx}
+              className={`cell ${letterDetails.status || ''}`}
+            >
+              {letterDetails.letter}
             </span>
           ))}
         </p>
