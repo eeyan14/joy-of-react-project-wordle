@@ -86,7 +86,10 @@ function Game() {
         <div className='happy banner'>
           <p>
             <strong>Congratulations!</strong> Got it in{' '}
-            <strong>{allGuesses.length} guesses</strong>.
+            <strong>
+              {allGuesses.length} guess{allGuesses.length > 1 ? 'es' : ''}
+            </strong>
+            .
           </p>
         </div>
       )}
