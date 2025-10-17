@@ -3,6 +3,7 @@ import React from "react";
 import { sample } from "../../utils";
 import { WORDS } from "../../data";
 import GuessInput from "../GuessInput";
+import GuessResults from "../GuessResults";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -11,6 +12,7 @@ console.info({ answer });
 
 function Game() {
   const [guess, setGuess] = React.useState("");
+  const [allGuesses, setAllGuesses] = React.useState([]);
   const [guessError, setGuessError] = React.useState("");
 
   const handleSetGuess = (newGuess) => {
@@ -32,13 +34,20 @@ function Game() {
       return;
     }
 
+    // validate that word was not previously guessed
+    if (allGuesses.includes(guess)) {
+      setGuessError("You already guessed that word.");
+      return;
+    }
+
     setGuessError("");
-    console.log("guess is", guess);
+    setAllGuesses([...allGuesses, guess]);
     setGuess("");
   };
 
   return (
     <>
+      <GuessResults guesses={allGuesses} />
       <GuessInput
         guess={guess}
         error={guessError}
