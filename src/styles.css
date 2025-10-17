@@ -96,6 +96,10 @@ h1 {
   margin-bottom: 4px;
 }
 
+.guess-error {
+  color: var(--color-error);
+}
+
 .cell {
   position: relative;
   width: 20%;
